@@ -1,0 +1,19 @@
+Hi,
+
+Intermittent saved-card failures paired with duplicate confirmation emails usually point to the same root cause: payment gateway webhooks and the checkout redirect both trying to update the same order. When one is delayed or retried, you can get a failed or stuck payment on one side and a second "order processing" trigger on the other.
+
+I fixed a nearly identical duplicate-webhook problem for a furniture shop last year by making the order-status handler idempotent, so repeated events no longer re-fired emails or changed order state twice.
+
+Here's how I'd approach your bakery's store:
+
+1. Clone your site to staging and reproduce the failures using Stripe test mode, including saved cards that require 3D Secure authentication.
+2. Review the WooCommerce and Stripe logs, webhook delivery history, and any plugin conflicts or caching rules affecting checkout.
+3. Fix the root cause, add idempotency protection so emails send only once, and retest the full flow.
+4. Deploy during a low-traffic window and monitor orders afterward.
+
+With 7 years of WooCommerce experience, I can comfortably deliver this well within your two-week window. I'll send a short summary of the cause and the fix when done.
+
+Could you share which payment plugin you're using and whether you have staging access?
+
+Best,
+Alex

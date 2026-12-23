@@ -1,0 +1,310 @@
+{
+  "title": "AISlopGuard rewrite report 1.0",
+  "description": "Rewrite output. The after scores come from the skill's own fresh Detect pass on the rewrite, not a detector result. Strict-mode compatible with Claude and OpenAI structured outputs.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "1.0"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "rewrite"
+      ]
+    },
+    "input": {
+      "$ref": "#/$defs/input"
+    },
+    "rewritten_text": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The rewrite in the input language; the original if no edits were needed; null only if nothing could be rewritten"
+    },
+    "scores": {
+      "type": "object",
+      "properties": {
+        "before": {
+          "$ref": "#/$defs/snapshot"
+        },
+        "after": {
+          "$ref": "#/$defs/snapshot"
+        }
+      },
+      "required": [
+        "before",
+        "after"
+      ],
+      "additionalProperties": false
+    },
+    "after_is_self_assessed": {
+      "type": "boolean",
+      "enum": [
+        true
+      ]
+    },
+    "after_method": {
+      "type": "string",
+      "enum": [
+        "fresh_check"
+      ],
+      "description": "The after scores come from a fresh Detect pass on the final rewrite, run without the before findings"
+    },
+    "revision_passes": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "1 when the first fresh check counted findings and the rewrite was revised once; otherwise 0"
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Edits actually made, most useful first"
+    },
+    "left_out": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Filler claims cut and substantive phrases softened, quoted, so the writer can restore them"
+    },
+    "left_as_is": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Patterns the last fresh check still counted, and why, including fixes that would need facts only the writer has"
+    },
+    "needs_input": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Questions about details only the writer has; never inserted into the rewritten text"
+    },
+    "preservation_check": {
+      "type": "object",
+      "properties": {
+        "facts": {
+          "type": "string",
+          "enum": [
+            "preserved",
+            "needs_review",
+            "not_applicable"
+          ]
+        },
+        "numbers": {
+          "type": "string",
+          "enum": [
+            "preserved",
+            "needs_review",
+            "not_applicable"
+          ]
+        },
+        "names": {
+          "type": "string",
+          "enum": [
+            "preserved",
+            "needs_review",
+            "not_applicable"
+          ]
+        },
+        "qualifiers": {
+          "type": "string",
+          "enum": [
+            "preserved",
+            "needs_review",
+            "not_applicable"
+          ]
+        },
+        "intent": {
+          "type": "string",
+          "enum": [
+            "preserved",
+            "needs_review",
+            "not_applicable"
+          ]
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Items needing the user's review"
+        }
+      },
+      "required": [
+        "facts",
+        "numbers",
+        "names",
+        "qualifiers",
+        "intent",
+        "flags"
+      ],
+      "additionalProperties": false
+    },
+    "verdict_text": {
+      "type": "string",
+      "description": "Verdict sentence in the language of the request"
+    },
+    "suggested_next_step": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "A fair, non-accusatory next step, or null"
+    },
+    "disclaimer": {
+      "type": "string",
+      "description": "Scores describe observed writing characteristics, not probabilities of AI authorship."
+    }
+  },
+  "required": [
+    "schema_version",
+    "mode",
+    "input",
+    "rewritten_text",
+    "scores",
+    "after_is_self_assessed",
+    "after_method",
+    "revision_passes",
+    "changes",
+    "left_out",
+    "left_as_is",
+    "needs_input",
+    "preservation_check",
+    "verdict_text",
+    "suggested_next_step",
+    "disclaimer"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "content_type": {
+          "type": "string",
+          "description": "Genre as assessed, for example email, chat, proposal, article, technical, social, professional"
+        },
+        "scope": {
+          "type": "string",
+          "description": "What was assessed and what was excluded (quoted history, signatures, code, templates)"
+        },
+        "word_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Authored words assessed; null if not known"
+        },
+        "word_count_estimated": {
+          "type": "boolean",
+          "description": "true unless a tool counted the words"
+        },
+        "segments_assessed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Segments assessed separately, newest message first"
+        },
+        "language": {
+          "type": "string",
+          "description": "BCP 47 code of the text, for example en, en-GB, es, he"
+        }
+      },
+      "required": [
+        "content_type",
+        "scope",
+        "word_count",
+        "word_count_estimated",
+        "segments_assessed",
+        "language"
+      ],
+      "additionalProperties": false
+    },
+    "area": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "0 to 100 in steps of 5, higher = more natural; derived from counted findings; null when evidence is insufficient"
+        },
+        "reason": {
+          "type": "string",
+          "description": "One line: which findings lowered the score, or why it is null"
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Up to 3 short exact quotes"
+        }
+      },
+      "required": [
+        "score",
+        "reason",
+        "examples"
+      ],
+      "additionalProperties": false
+    },
+    "areas": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "$ref": "#/$defs/area"
+        },
+        "structure": {
+          "$ref": "#/$defs/area"
+        },
+        "context": {
+          "$ref": "#/$defs/area"
+        },
+        "voice": {
+          "$ref": "#/$defs/area"
+        }
+      },
+      "required": [
+        "language",
+        "structure",
+        "context",
+        "voice"
+      ],
+      "additionalProperties": false
+    },
+    "snapshot": {
+      "type": "object",
+      "properties": {
+        "signal_level": {
+          "type": "string",
+          "enum": [
+            "low",
+            "moderate",
+            "high",
+            "insufficient_evidence"
+          ]
+        },
+        "areas": {
+          "$ref": "#/$defs/areas"
+        }
+      },
+      "required": [
+        "signal_level",
+        "areas"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

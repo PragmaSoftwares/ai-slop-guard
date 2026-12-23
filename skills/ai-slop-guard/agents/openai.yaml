@@ -1,0 +1,4 @@
+interface:
+  display_name: "AISlopGuard"
+  short_description: "Spot and rewrite AI-like text"
+  default_prompt: "Use $ai-slop-guard to check this text for AI-like writing patterns. Do not rewrite it."

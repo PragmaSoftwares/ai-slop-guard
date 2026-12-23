@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "mode": "detect",
+  "input": {
+    "content_type": "email",
+    "scope": "Body of the newest message; signature, confidentiality footer and quoted message excluded",
+    "word_count": 92,
+    "word_count_estimated": false,
+    "segments_assessed": [
+      "Vendor reply (newest message)"
+    ],
+    "language": "en"
+  },
+  "signal_level": "high",
+  "confidence": "moderate",
+  "areas": {
+    "language": {
+      "score": 60,
+      "reason": "B1 'Not X, it's Y' framing (2), E1 AI-favourite words (1), E2 Repeated linking words (1)",
+      "examples": [
+        "It's not just about faster setup. It's about empowering every user from day one."
+      ]
+    },
+    "structure": {
+      "score": 100,
+      "reason": "None counted: no structure or rhythm pattern",
+      "examples": []
+    },
+    "context": {
+      "score": 20,
+      "reason": "C1 Overstated importance, C2 Tacked-on benefit phrase, C3 Vague sources, F1 Ignores the situation: does not answer the quoted questions (2 each)",
+      "examples": [
+        "marks a pivotal step in our partnership",
+        "Experts agree that smooth onboarding drives long-term adoption."
+      ]
+    },
+    "voice": {
+      "score": 70,
+      "reason": "A1 Chatbot leftover (3)",
+      "examples": [
+        "Certainly! Here is a summary of where things stand."
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "quote": "Certainly! Here is a summary of where things stand.",
+      "signal": "A1",
+      "name": "Chatbot leftover",
+      "strength": "strong",
+      "note": "Assistant-style opening left in a business email; consistent with AI tool use, not proof of authorship."
+    },
+    {
+      "quote": "I hope this helps! Let me know if you'd like me to expand on any section.",
+      "signal": "A1",
+      "name": "Chatbot leftover",
+      "strength": "strong",
+      "note": "Closing offer addressed to whoever requested the text."
+    },
+    {
+      "quote": "It's not just about faster setup. It's about empowering every user from day one.",
+      "signal": "B1",
+      "name": "'Not X, it's Y' framing",
+      "strength": "moderate",
+      "note": "Rebuts a claim the reader never made."
+    },
+    {
+      "quote": "marks a pivotal step in our partnership",
+      "signal": "C1",
+      "name": "Overstated importance",
+      "strength": "moderate",
+      "note": "An ordinary update framed as a milestone."
+    },
+    {
+      "quote": "highlighting our commitment to a frictionless experience",
+      "signal": "C2",
+      "name": "Tacked-on benefit phrase",
+      "strength": "moderate",
+      "note": "Unsupported interpretation attached to a feature."
+    },
+    {
+      "quote": "Experts agree that smooth onboarding drives long-term adoption.",
+      "signal": "C3",
+      "name": "Vague sources",
+      "strength": "moderate",
+      "note": "No source named."
+    },
+    {
+      "quote": "the new import tool offers a seamless way to bring in existing records",
+      "signal": "F1",
+      "name": "Ignores the situation",
+      "strength": "moderate",
+      "note": "Mentions the import tool but not the custom fields or the SSO date asked about; scored because the quoted message was supplied."
+    }
+  ],
+  "counter_evidence": [
+    "Vendors often send templated customer-success messages, so some phrasing may come from a company template."
+  ],
+  "verdict": "ai_like_patterns_present",
+  "verdict_text": "Multiple AI-like writing patterns detected. Authorship remains inconclusive.",
+  "suggested_next_step": "Ask directly whether CSV import supports custom fields and when the SSO fix goes live.",
+  "disclaimer": "Scores describe observed writing characteristics, not probabilities of AI authorship."
+}

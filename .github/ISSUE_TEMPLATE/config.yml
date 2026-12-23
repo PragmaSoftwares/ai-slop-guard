@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/PragmaSoftwares/ai-slop-guard/discussions
+    about: Ask how to use AISlopGuard or share results.
+  - name: Help getting text past AI detectors
+    url: https://github.com/PragmaSoftwares/ai-slop-guard#readme
+    about: Out of scope. AISlopGuard reports writing patterns for human readers and doesn't help evade detectors.

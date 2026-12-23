@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "ai-slop-guard",
+  "description": "Agent skill for two jobs: spot AI-like writing patterns with quoted evidence, or rewrite text in a natural voice that keeps every fact.",
+  "owner": {
+    "name": "Pragma Softwares",
+    "url": "https://github.com/PragmaSoftwares"
+  },
+  "plugins": [
+    {
+      "name": "ai-slop-guard",
+      "displayName": "AISlopGuard",
+      "source": "./",
+      "description": "Agent skill for two jobs: spot AI-like writing patterns with quoted evidence, or rewrite text in a natural voice that keeps every fact.",
+      "category": "writing"
+    }
+  ]
+}

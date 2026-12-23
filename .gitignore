@@ -1,0 +1,32 @@
+# Evaluation outputs and local workspaces
+*-workspace/
+eval-output/
+eval-results/
+*.skill
+
+# Release assets: only the paste bundles are committed
+dist/*
+!dist/*-bundle.md
+
+# Caches
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.cache/
+
+# Local and secret-bearing files
+.env
+.env.*
+!.env.example
+*.local.*
+.claude/settings.local.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+__MACOSX/
+.vscode/
+.idea/
+*.swp

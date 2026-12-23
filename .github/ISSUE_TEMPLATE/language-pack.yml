@@ -1,0 +1,31 @@
+name: Language pack
+description: Propose or discuss a language pack for a language other than English.
+labels: ["language-pack"]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language and variety
+      description: BCP 47 code and the variety it covers.
+      placeholder: "es-MX, Mexican Spanish"
+    validations:
+      required: true
+  - type: textarea
+    id: patterns
+    attributes:
+      label: Patterns model output shows in this language
+      description: Each with at least two synthetic examples and a source.
+    validations:
+      required: true
+  - type: textarea
+    id: never
+    attributes:
+      label: Set phrases and conventions that must never count
+    validations:
+      required: true
+  - type: checkboxes
+    id: speaker
+    attributes:
+      label: Background
+      options:
+        - label: I'm a native or fluent speaker of this variety.

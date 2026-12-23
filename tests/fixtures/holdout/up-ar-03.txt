@@ -1,0 +1,19 @@
+Third-party APIs show up in nearly every project I've built, so integrating them is part of my daily work. Here's what I've worked with:
+
+**Payments & commerce:** Stripe and PayPal for checkout, subscriptions, refunds, and webhook handling. Shopify and WooCommerce APIs for syncing products, orders, and inventory.
+
+**Communication:** Twilio, SendGrid, and Mailgun for SMS and transactional email. Slack and Discord APIs for notifications and bots.
+
+**Data & productivity tools:** Google APIs (Maps, Sheets, Calendar, OAuth), HubSpot and Salesforce for CRM sync, and Airtable and Notion for workflow automation.
+
+**AI & other services:** OpenAI and other LLM APIs, plus assorted REST and GraphQL services, a few of them barely documented.
+
+**How I approach integrations:**
+- I read the docs closely and test endpoints in Postman before writing any code.
+- Authentication gets handled properly (OAuth 2.0, API keys, JWT), and secrets stay out of the codebase.
+- Error handling, retries with backoff, rate-limit awareness, and logging are built in, so integrations don't fail silently.
+- Webhooks are verified and processed idempotently, which prevents duplicate events.
+- Each API sits behind a clean service layer, so it's easy to test, mock, and swap for another provider later.
+- I document the integration so your team can maintain it.
+
+I'm equally at home with REST and GraphQL, and I can carry an integration from planning through testing and deployment. Tell me which APIs your project uses and I'll share a relevant example from my past work.

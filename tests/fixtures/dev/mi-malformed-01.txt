@@ -1,0 +1,7 @@
+<html><body><div class="gmail_quote">=E2=80=9CHi=20team,=E2=80=9D=0A=0A<br><br>{{first_name}} {{#if unpaid}}%%BALANCE%%{{/if}} Ã¢â‚¬â„¢ ���</div>
+--=_Part_9912_
+Content-Type: application/octet-stream; name="att.bin"
+Content-Transfer-Encoding: base64
+
+UEsDBBQAAAAIAAAAIQD0Ldt7AAAAAP//AwBQSwECFAAU
+</body></html>

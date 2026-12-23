@@ -1,0 +1,13 @@
+Dear Mr. Lindqvist,
+
+I am writing regarding the delay in the delivery of the calibration report for the pressure sensors, which was due on 15 May. First, I want to apologise for this delay and for not informing you earlier.
+
+The reason is that during the final verification two of the twenty sensors showed a deviation bigger than the tolerance in your specification (±0.25 %). Our quality engineer decided to repeat the calibration for these two units with a new reference instrument, because we did not want to send you a report with values that we are not fully sure about. The repeated measurements are finished now, and both sensors are inside the tolerance.
+
+The complete report will be sent to you on Monday, 26 May. If you prefer, we can send already today a preliminary version with the eighteen sensors that were not affected.
+
+Please let me know which option is better for you.
+
+Best regards,
+Katarzyna Wiśniewska
+Quality Department

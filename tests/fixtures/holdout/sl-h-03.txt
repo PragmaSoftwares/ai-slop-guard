@@ -1,0 +1,9 @@
+[09:12] Corinne: morning! did the cron fix go out last night?
+[09:14] Abe: yep, deployed 23:40. no failed jobs since
+[09:14] Abe: well, one, but it was the old retry from before the deploy
+[09:15] Corinne: 🙌
+[09:21] Lukas: > no failed jobs since
+nice. can we close INC-212 then or wait 24h?
+[09:22] Abe: I'd wait till tonight's run tbh
+[09:22] Corinne: agree, leave it open till tmrw standup
+[09:23] Lukas: 👍 ok

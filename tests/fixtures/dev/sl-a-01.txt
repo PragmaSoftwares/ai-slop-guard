@@ -1,0 +1,27 @@
+**Sprint 24 Update: Week 2 of 2** 🚀
+
+**Shipped ✅**
+• Biometric login (Face ID / fingerprint) is live in the TestFlight and Play Internal builds
+• Push notification preferences screen is complete and merged
+• Fixed the crash on Android 14 when opening the camera from the profile screen (was affecting ~3% of sessions)
+
+**In Progress 🔧**
+• Offline mode for saved items: sync logic is done, working through edge cases on conflict resolution (~75% complete)
+• Checkout redesign: QA is testing the new payment flow, and Apple Pay is passing so far
+• Onboarding flow A/B test: variants are built, waiting on analytics events to be finalized
+
+**Blocked / Needs Attention ⚠️**
+• Waiting on design for the empty-state illustrations (needed by Monday to stay on track)
+• Need a decision from Product on whether to support iOS 15 in the next release
+
+**Metrics 📊**
+• Crash-free sessions: 99.4% (up from 98.9% last week)
+• App Store rating: 4.6 ⭐
+• Velocity: 42 of 46 story points completed
+
+**Next Week 🎯**
+• Wrap up offline mode and begin regression testing
+• Release candidate build on Thursday
+• Sprint retro and planning for Sprint 25 on Friday
+
+Thanks, everyone, for the great work this sprint! Shout out to the Android team for the quick turnaround on the camera crash fix. 🙌

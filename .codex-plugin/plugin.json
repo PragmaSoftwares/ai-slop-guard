@@ -1,0 +1,36 @@
+{
+  "name": "ai-slop-guard",
+  "version": "0.2.1",
+  "description": "Agent skill for two jobs: spot AI-like writing patterns with quoted evidence, or rewrite text in a natural voice that keeps every fact.",
+  "author": {
+    "name": "Pragma Softwares",
+    "url": "https://github.com/PragmaSoftwares"
+  },
+  "homepage": "https://github.com/PragmaSoftwares/ai-slop-guard",
+  "repository": "https://github.com/PragmaSoftwares/ai-slop-guard",
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "ai-writing",
+    "ai-detection",
+    "editing",
+    "agent-skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AISlopGuard",
+    "shortDescription": "Spot and rewrite AI-like text",
+    "longDescription": "AISlopGuard does two jobs. It checks emails, posts, proposals and other prose for visible AI-like writing patterns, quotes the passages behind each finding, notes plausible human explanations, and says how far the evidence goes. When you ask, it rewrites the text so it reads more naturally and keeps every fact. Checking is the default; it rewrites only on request. It reports patterns, not authorship: it never claims who wrote a text, and it does not compute detector percentages. Optional JSON output follows versioned schemas.",
+    "developerName": "Pragma Softwares",
+    "category": "Productivity",
+    "capabilities": [],
+    "websiteURL": "https://github.com/PragmaSoftwares/ai-slop-guard",
+    "defaultPrompt": [
+      "Use $ai-slop-guard to check this email for AI-like writing. Don't rewrite it.",
+      "Explain which passages in this post read as AI-like, and why.",
+      "Rewrite this paragraph more naturally and keep every fact."
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="t">
+  <title id="t">AISlopGuard</title>
+  <rect width="1024" height="1024" rx="224" fill="#1c2536"/>
+  <path d="M512 150 800 256V500C800 690 680 806 512 872 344 806 224 690 224 500V256Z" fill="#fbfaf7"/>
+  <rect x="334" y="352" width="356" height="52" rx="26" fill="#9aa3b2"/>
+  <rect x="300" y="452" width="424" height="104" rx="24" fill="#f2b84b"/>
+  <rect x="334" y="478" width="356" height="52" rx="26" fill="#1c2536"/>
+  <rect x="334" y="604" width="236" height="52" rx="26" fill="#9aa3b2"/>
+</svg>

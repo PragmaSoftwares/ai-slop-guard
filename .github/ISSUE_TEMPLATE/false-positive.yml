@@ -1,0 +1,42 @@
+name: False positive
+description: The skill flagged ordinary human writing, or scored it too high.
+labels: ["false-positive"]
+body:
+  - type: markdown
+    attributes:
+      value: Remove names, contact details and anything confidential before posting. Synthetic text that reproduces the problem is best.
+  - type: textarea
+    id: input
+    attributes:
+      label: Input text
+    validations:
+      required: true
+  - type: input
+    id: genre
+    attributes:
+      label: Genre and register
+      placeholder: "Formal UK business letter; second-language English"
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Host, model and skill version
+      placeholder: "Claude Code, Sonnet, AISlopGuard 0.2.0"
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The card or report the skill returned.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it's wrong
+      description: Quote the finding that misfires and say why a person would write it that way.
+    validations:
+      required: true

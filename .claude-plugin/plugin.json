@@ -1,0 +1,23 @@
+{
+  "name": "ai-slop-guard",
+  "displayName": "AISlopGuard",
+  "version": "0.2.1",
+  "description": "Agent skill for two jobs: spot AI-like writing patterns with quoted evidence, or rewrite text in a natural voice that keeps every fact.",
+  "author": {
+    "name": "Pragma Softwares",
+    "url": "https://github.com/PragmaSoftwares"
+  },
+  "homepage": "https://github.com/PragmaSoftwares/ai-slop-guard",
+  "repository": "https://github.com/PragmaSoftwares/ai-slop-guard",
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "ai-writing",
+    "ai-detection",
+    "editing",
+    "agent-skills"
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/PragmaSoftwares/ai-slop-guard#readme",
+  "supportUrl": "https://github.com/PragmaSoftwares/ai-slop-guard/issues"
+}

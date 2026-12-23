@@ -1,0 +1,26 @@
+Hi there,
+
+I saw your post about needing WordPress fixes. I work on WordPress sites daily, anything from a small bug to a full cleanup, and I'm used to opening up a site I've never seen and tracking down what's broken.
+
+**What I can handle:**
+- Broken layouts, display issues, and responsive/mobile problems
+- Plugin and theme conflicts, errors, and update-related breakage
+- PHP errors, white screens, and database or login issues
+- Slow load times (caching, image optimization, cleaning up bloat)
+- Forms, menus, and WooCommerce issues
+- Security cleanup, backups, and basic hardening
+
+**How I work:**
+1. You send me your list of issues. Screenshots or screen recordings help a lot.
+2. I back up the site and, where possible, work on a staging copy so your live site stays untouched.
+3. I fix each item, test it across browsers and devices, and send you a plain summary of what I changed.
+
+To give you a quote and timeline I can stand behind, I'd need to know:
+- Which theme and page builder you use (Elementor, Divi, Gutenberg, etc.)
+- How many fixes are on your list, and whether any are urgent
+- Whether you want a one-time fix or ongoing support afterward
+
+I reply quickly, explain things plainly, and finish what I start. Send over the site details and I'll take a look and tell you what I find, usually within a few hours.
+
+Best regards,
+Alex

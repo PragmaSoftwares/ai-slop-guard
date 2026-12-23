@@ -1,0 +1,4 @@
+[14:02] Jess: can someone summarise where we landed on the caching issue? missed the call
+[14:05] Ravi: Hey Jess, we're adding a 5-minute TTL to the product list cache, and we'll revisit once load testing wraps up next Thursday. Cache invalidation on price changes stays manual for now, so if prices get updated, someone will need to clear the cache by hand. Let me know if you want more detail on any of it!
+[14:06] Mo: ^ that. also I owe everyone a load test script by wed
+[14:09] Jess: perfect ty both

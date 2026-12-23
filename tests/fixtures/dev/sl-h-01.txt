@@ -1,0 +1,15 @@
+*Weekly update - Checkout revamp* (wk 23)
+
+*Done*
+• Address autocomplete live on staging (thx Nadia)
+• Payment error copy signed off by legal
+• 14 of 19 QA tickets closed
+
+*In progress*
+• Apple Pay button - blocked on merchant ID, waiting on finance
+• Load test scripts, Tomasz, ETA Wed
+
+*Risks*
+• If merchant ID isn't sorted by Fri we push Apple Pay to the next release, rest of scope unaffected
+
+Next update Monday. Shout in thread if I missed anything.
