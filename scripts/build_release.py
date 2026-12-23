@@ -4,7 +4,7 @@
   python3 scripts/build_release.py                 # write everything to dist/
   python3 scripts/build_release.py --out DIR       # write everything to DIR
   python3 scripts/build_release.py --check         # exit 1 if the committed bundles in dist/ are stale
-  python3 scripts/build_release.py --notes 0.2.0   # also write RELEASE_NOTES.md from that CHANGELOG section
+  python3 scripts/build_release.py --notes 1.0.0   # also write RELEASE_NOTES.md from that CHANGELOG section
 """
 
 import argparse
@@ -104,7 +104,7 @@ def drift():
 
 def release_notes(ver):
     text = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    match = re.search(rf"^## {re.escape(ver)}\b(.*)\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    match = re.search(rf"^## {re.escape(ver)}\b([^\n]*)\n(.*?)(?=^## |\Z)", text, re.M | re.S)
     if not match:
         sys.exit(f"CHANGELOG.md has no section for {ver}")
     if "unreleased" in match.group(1).lower():

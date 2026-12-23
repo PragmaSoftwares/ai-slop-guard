@@ -22,7 +22,7 @@ body:
     id: host
     attributes:
       label: Host, model and skill version
-      placeholder: "Claude Code, Sonnet, AISlopGuard 0.2.0"
+      placeholder: "Claude Code, Sonnet, AISlopGuard 1.0.0"
     validations:
       required: true
   - type: textarea

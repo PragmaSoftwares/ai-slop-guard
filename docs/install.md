@@ -39,7 +39,7 @@ gh skill preview PragmaSoftwares/ai-slop-guard ai-slop-guard
 gh skill install PragmaSoftwares/ai-slop-guard ai-slop-guard --scope user
 ```
 
-`gh skill install` takes the latest release. A fix merged to `main` reaches you at the next release. Pin a version with `--pin v0.2.1`.
+`gh skill install` takes the latest release. A fix merged to `main` reaches you at the next release. Pin a version with `--pin v1.0.0`.
 
 ## Claude Code
 

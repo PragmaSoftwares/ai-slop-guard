@@ -2,7 +2,18 @@
 
 All notable changes to AISlopGuard are recorded here. Versions follow [Semantic Versioning](https://semver.org/). Keep the version in `skills/ai-slop-guard/SKILL.md` (`metadata.version`), `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json` and `gemini-extension.json` in step with the newest heading below; `scripts/check_repo.py` checks it.
 
-## 0.2.1 (unreleased)
+## 1.0.0 (2026-12-24)
+
+Initial release.
+
+- AISlopGuard checks writing for patterns common in AI-generated text and reports what it sees, with the counter-evidence and the limits. It never says who wrote the text.
+- Detect (the default) gives a short card with an overall level, area scores and examples. Explain adds every finding with its reasoning. Compare sets two or more samples side by side.
+- Rewrite, only when asked, revises the text and keeps every fact. It then checks the rewrite fresh and shows before and after scores, what changed and what was left out.
+- Add "as JSON" to any request to get one object that follows a published schema.
+- Works as an Agent Skill in Claude Code, Codex, GitHub Copilot, Grok Build, Cursor, the Gemini CLI and Antigravity, as an upload in Claude.ai, Claude Desktop, ChatGPT, the Gemini app and other apps, and as a paste-in bundle for chat apps without skills. Only Claude Code was tested; the other hosts were checked against their documentation.
+- The versions below were development steps and were never released on their own.
+
+## 0.2.1 (not released)
 
 Rewrite now checks its own work fresh.
 
@@ -17,7 +28,7 @@ Rewrite now checks its own work fresh.
 - Rewriting guide: the protect list, file-editing rule and preservation check were reworded. Its behaviour changes are the ones listed above.
 - Test corpus 1.2.0: the reworded AI samples (`ai-reworded`) were regenerated with the project's own prompt, and the rewrite comparison against them was dropped from grading.
 
-## 0.2.0 (unreleased)
+## 0.2.0 (not released)
 
 Rubric 0.2, tuned on the development split after the first graded run. Details and reasons: `tests/CHANGES-eval.md`.
 
@@ -48,7 +59,7 @@ Rubric 0.2, tuned on the development split after the first graded run. Details a
 - Round 4 fixes: embedded instructions never set or anchor scores and are listed in JSON `counter_evidence`; non-English JSON translates `verdict_text` and `disclaimer`; the rewrite After band respects the artifact floor; Explain cards are titled Explain, nothing follows the footer, and verdict sentences carry no quotation marks; language packs go in `references/language-packs/`; a card lists at most three examples, the strongest.
 - Counting clarification: each signal ID scores separately, even when several come from the same letter group (for example C1, C2, C4 and C6), so polished text with several different signals is no longer under-counted.
 
-## 0.1.0 (unreleased)
+## 0.1.0 (not released)
 
 First public draft, not yet evaluated.
 

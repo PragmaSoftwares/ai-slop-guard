@@ -33,7 +33,7 @@ The icon is not in the repository yet. `check_repo.py` warns until it exists, an
 | Host | Install |
 |---|---|
 | Any agent supported by the skills CLI | `npx skills add PragmaSoftwares/ai-slop-guard -g` (add `-a <agent>` to choose agents; `--list` previews) |
-| GitHub CLI | `gh skill preview PragmaSoftwares/ai-slop-guard ai-slop-guard`, then `gh skill install PragmaSoftwares/ai-slop-guard ai-slop-guard --scope user`. It installs the **latest release**, falling back to the default branch only when there are no releases, so a fix on `main` reaches `gh` users at the next release. Pin a version with `--pin v0.2.0` |
+| GitHub CLI | `gh skill preview PragmaSoftwares/ai-slop-guard ai-slop-guard`, then `gh skill install PragmaSoftwares/ai-slop-guard ai-slop-guard --scope user`. It installs the **latest release**, falling back to the default branch only when there are no releases, so a fix on `main` reaches `gh` users at the next release. Pin a version with `--pin v1.0.0` |
 | Claude Code plugin | `/plugin marketplace add PragmaSoftwares/ai-slop-guard`, then `/plugin install ai-slop-guard@ai-slop-guard` |
 | Codex CLI and IDE | `codex plugin marketplace add PragmaSoftwares/ai-slop-guard`, then `codex plugin add ai-slop-guard@ai-slop-guard`; or copy the skill folder to `~/.agents/skills/` |
 | ChatGPT desktop app | Adds the repository as a marketplace through `.agents/plugins/marketplace.json` |
