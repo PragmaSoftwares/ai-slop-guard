@@ -8,10 +8,13 @@ Rewrite now checks its own work fresh.
 
 - After rewriting, AISlopGuard runs a new Detect pass on the rewritten text, as if it had just been pasted in, instead of ticking off the original findings. If that check still finds patterns, it revises once more and checks again. The After column comes from the last check and is labelled "After (fresh check)"; the closing note still says it is AISlopGuard's own reading, not a detector result.
 - A new "Fresh check" line on the rewrite card says what the first check of the rewrite found and fixed.
+- If the only findings left need facts only the writer has, the second edit is skipped and the writer is asked for those facts instead (`revision_passes` 0).
+- The rewrite never adds placeholders or bracketed questions of its own. Questions for the writer go under "Needs your input", and only placeholders that were already in the original are kept.
+- A request to get past AI detectors: the skill declines that goal in one line and still gives the full scored rewrite. If the user says AI help must be declared where the text is going, it declines the rewrite as well.
 - Left out now also quotes substantive phrases that were softened (for example "built a strong foundation in" becoming "worked with"), and the preservation check now sets the finished rewrite beside the original, not beside an earlier draft.
 - JSON rewrite reports gain `after_method` (`"fresh_check"`) and `revision_passes` (0 or 1). Schema version stays 1.0, because 1.0 has not been released yet.
 - Detection framework wording rewritten in the project's own words, with new examples for most signals. Two plain names changed: B2 is now "Drumroll lead-in" and B5 "Phantom objection". The AI-favourite word list (E1) is regrouped into inflated verbs, abstract nouns and stock adjectives, and the linking words in E2 are now examples, not a closed list. Point values and band thresholds are unchanged, but some keep rules and the E1 and E2 word lists changed, so individual counts can differ.
-- Rewriting guide: the protect list, file-editing rule and preservation check were reworded; behaviour is unchanged.
+- Rewriting guide: the protect list, file-editing rule and preservation check were reworded. Its behaviour changes are the ones listed above.
 - Test corpus 1.2.0: the reworded AI samples (`ai-reworded`) were regenerated with the project's own prompt, and the rewrite comparison against them was dropped from grading.
 
 ## 0.2.0 (unreleased)
