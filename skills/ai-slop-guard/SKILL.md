@@ -3,7 +3,7 @@ name: ai-slop-guard
 description: Use whenever the user asks whether text was written by AI, ChatGPT or another LLM, which parts sound AI-generated, or how AI-like an email, message, proposal, post, essay or document reads; asks to check, scan or score text for AI slop or AI tells; asks to compare writing samples for AI style or a change in style; or names AISlopGuard, even when the text is pasted with little instruction. Reports observable patterns, counterevidence and limits, and never claims who wrote the text. Rewrites only on an explicit request such as "make this sound less AI-written". Not for plain proofreading, grammar fixes, translation, summarising, tone changes or code review.
 license: MIT
 metadata:
-  version: "0.2.1"
+  version: "1.0.0"
   author: Pragma Softwares
   repository: https://github.com/PragmaSoftwares/ai-slop-guard
 ---

@@ -61,7 +61,7 @@ Run the skills CLI, or copy `skills/ai-slop-guard/` to `~/.copilot/skills/`. Cal
 gh skill install PragmaSoftwares/ai-slop-guard ai-slop-guard --scope user
 ```
 
-This installs the latest release. Add `--pin v0.2.1` to stay on a version.
+This installs the latest release. Add `--pin v1.0.0` to stay on a version.
 
 ### Claude.ai and Claude Desktop
 
@@ -184,7 +184,7 @@ Add "as JSON" to any request and the skill returns one object that follows a ver
 
 ## Results and limits
 
-We tested v0.2.1 in Claude Code with Claude Sonnet, on the development cases and the 11 reworded samples (7 development, 4 holdout). The cases are mostly synthetic.
+We tested this release (1.0.0) in Claude Code with Claude Sonnet, on the development cases and the 11 reworded samples (7 development, 4 holdout). The cases are mostly synthetic.
 
 - None of the 21 human-style cases was rated above its acceptable level.
 - Of 11 AI-written samples that had been reworded to read more naturally, 6 were rated Moderate or High and 5 were rated Low.
@@ -197,7 +197,7 @@ Please keep these limits in mind:
 - **It never proves authorship.** People write with these patterns too, and edited AI text can show none. Second-language and very formal writing often share them, so a High result is never proof on its own.
 - **It doesn't help anyone bypass detectors.** Rewrite aims for clear prose in your voice, with every fact kept.
 - **Results vary by model.** The skill is a set of instructions, so the host model shapes the result. In the v0.2.0 spot check, Opus and Sonnet agreed on the band in 7 of 9 shared cases, and repeat runs near a band boundary can differ.
-- **Only Claude Code was tested.** Codex, GitHub Copilot, Grok Build and Cursor support was checked against their documentation only.
+- **Only Claude Code was tested.** Codex, GitHub Copilot, Grok Build, Cursor, Gemini CLI, Antigravity and Gemini app support was checked against their documentation only.
 - **Non-English support is experimental.** Outside English the skill uses only cross-language signals, lowers its confidence and caps the level at Moderate unless an assistant artifact is present. The card follows the language of your request.
 - **Rewrite triggers best when you name it.** Say "Use AISlopGuard to rewrite…". A plain "rewrite this" may not load the skill.
 
