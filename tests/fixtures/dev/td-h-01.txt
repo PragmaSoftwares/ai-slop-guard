@@ -1,0 +1,14 @@
+Re the flaky `OrderSyncTest` - found it. The test wasn't flaky, the code was.
+
+`syncOrders()` fetches pages from the partner API with `?updated_since=<last_run>`. We stored `last_run` as the time the job *started*, but we only committed it after the job finished. If an order was updated during the run (between page 1 and page 4, say) it could land on a page we'd already fetched, and on the next run it was older than `last_run`, so we skipped it forever. The test only failed when the mock clock ticked during pagination, which is why it was ~1 in 30.
+
+Fix is in #482:
+
+```python
+run_started = clock.now()
+for page in client.orders(updated_since=state.last_run - OVERLAP):
+    upsert(page)
+state.last_run = run_started
+```
+
+`OVERLAP` is 2 minutes. Upserts are idempotent on `partner_order_id` so re-reading a few orders is harmless. I also added a test that advances the clock between pages. Ran the suite 200x locally, no failures.

@@ -1,0 +1,12 @@
+Hello Ms. Clarke,
+
+thank you for the quick answer. Since two weeks we are testing the new version of the software in our department and in general it works good. There is only one problem which we could not solve until now: when we export the report as PDF, the umlauts (ä, ö, ü) are shown as question marks. We tried it on three different computers, always the same result.
+
+Could you please check this until end of next week? We would like to start with the rollout for the other departments on 1 April, but without a solution for this it makes no sense.
+
+If you need log files or screenshots, I can send them to you any time.
+
+With kind regards
+Jürgen Brandt
+IT Coordination
+Brandt & Vogel GmbH, Kassel

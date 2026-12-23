@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "mode": "compare",
+  "input": {
+    "content_type": "chat status update",
+    "scope": "Two samples attributed by the user to the same colleague, a year apart",
+    "word_count": 121,
+    "word_count_estimated": false,
+    "segments_assessed": [
+      "Sample A",
+      "Sample B"
+    ],
+    "language": "en"
+  },
+  "attribution_basis": "The user's labels; not verified.",
+  "samples": [
+    {
+      "label": "Sample A",
+      "content_type": "chat status update",
+      "word_count": 51,
+      "word_count_estimated": false,
+      "language": "en",
+      "signal_level": "low",
+      "confidence": "moderate",
+      "areas": {
+        "language": {
+          "score": 100,
+          "reason": "None counted",
+          "examples": []
+        },
+        "structure": {
+          "score": 100,
+          "reason": "None counted",
+          "examples": []
+        },
+        "context": {
+          "score": 100,
+          "reason": "None counted",
+          "examples": []
+        },
+        "voice": {
+          "score": 100,
+          "reason": "None counted",
+          "examples": []
+        }
+      },
+      "evidence": [],
+      "counter_evidence": [
+        "Specific counts, blocker and dates; informal personal voice with a concrete ask."
+      ]
+    },
+    {
+      "label": "Sample B",
+      "content_type": "chat status update",
+      "word_count": 70,
+      "word_count_estimated": false,
+      "language": "en",
+      "signal_level": "moderate",
+      "confidence": "moderate",
+      "areas": {
+        "language": {
+          "score": 90,
+          "reason": "E1 AI-favourite words (1)",
+          "examples": [
+            "underscoring the robustness"
+          ]
+        },
+        "structure": {
+          "score": 100,
+          "reason": "Labelled layout is normal for status updates; not counted",
+          "examples": []
+        },
+        "context": {
+          "score": 60,
+          "reason": "C1 Overstated importance (2), C2 Tacked-on benefit phrase (2)",
+          "examples": [
+            "marking significant progress toward our goal",
+            "underscoring the robustness of our migration approach"
+          ]
+        },
+        "voice": {
+          "score": 100,
+          "reason": "None counted",
+          "examples": []
+        }
+      },
+      "evidence": [
+        {
+          "quote": "marking significant progress toward our goal",
+          "signal": "C1",
+          "name": "Overstated importance",
+          "strength": "moderate",
+          "note": "A routine count framed as a milestone."
+        },
+        {
+          "quote": "underscoring the robustness of our migration approach",
+          "signal": "C2",
+          "name": "Tacked-on benefit phrase",
+          "strength": "moderate",
+          "note": "An interpretation the facts do not support."
+        },
+        {
+          "quote": "robustness, underscoring, actively",
+          "signal": "E1",
+          "name": "AI-favourite words",
+          "strength": "weak",
+          "note": "Counted only because moderate families are present."
+        }
+      ],
+      "counter_evidence": [
+        "Same counts, blocker and date as a person tracking the work would give.",
+        "Labelled status updates are a common team format."
+      ]
+    }
+  ],
+  "differences": [
+    "A is lowercase and conversational; B has a title, labelled sections and formal phrasing.",
+    "B adds interpretations the facts do not support.",
+    "A ends with a specific ask; B ends with a generic offer to answer questions."
+  ],
+  "explained_by_controls": [
+    "A year has passed; a team template, a request for more formal updates or a writing assistant could each explain the change.",
+    "Labelled status updates are a legitimate format."
+  ],
+  "verdict_text": "Sample B is more formal and template-like and adds two inflation patterns. A change in style is not evidence of AI use on its own.",
+  "suggested_next_step": "Ask whether the team adopted a status template.",
+  "disclaimer": "Scores describe observed writing characteristics, not probabilities of AI authorship."
+}

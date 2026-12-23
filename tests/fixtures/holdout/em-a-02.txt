@@ -1,0 +1,11 @@
+**Subject:** Staging migration done; checkout copy needs your approval by Thursday
+
+Hi Ingrid,
+
+The staging server migration finished Tuesday.
+
+Two product pages still load slowly, about 4 seconds, because their images aren't compressed. I'll have that fixed by Friday.
+
+I need you to approve the new checkout copy by Thursday. Let me know if you want changes and I'll turn them around before Friday.
+
+Tomas

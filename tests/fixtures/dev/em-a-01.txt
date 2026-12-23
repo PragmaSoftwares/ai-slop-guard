@@ -1,0 +1,28 @@
+**Subject:** Update on Your Website Launch Date
+
+Dear [Client Name],
+
+I hope you're doing well. I'm writing to let you know about a change to the launch timeline for your new website.
+
+During final testing, we found an issue with the third-party payment integration that affects how transactions are processed. Because secure, reliable payments are essential to your customers' experience, we don't want to go live until this is fully resolved. As a result, the launch will be delayed by two weeks, moving from [original launch date] to [new launch date].
+
+**What we're doing about it**
+- Working directly with the payment provider's support team to identify and fix the root cause
+- Running additional testing on the checkout flow once the fix is in place
+- Keeping the rest of the site on track, so all other content and features will be ready to go
+
+**What this means for you**
+There's nothing you need to do right now. We'll send you a progress update by [date], and we'll let you know right away if the timeline changes further.
+
+We understand this isn't the news you were hoping for, and we apologize for the inconvenience. Our priority is making sure your site launches smoothly and your customers can pay with confidence. If you'd like to talk through the details, I'm happy to set up a call at your convenience.
+
+Thank you for your patience and understanding.
+
+Best regards,
+
+Hannah
+[Agency Name]
+
+---
+
+Fill in the bracketed placeholders (client name, dates, agency name) before sending. If you'd like, I can adjust the tone to be more formal or more casual, or name the specific payment provider.

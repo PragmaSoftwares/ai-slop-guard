@@ -1,0 +1,16 @@
+**Subject: Change to the Friday deployment window**
+
+Team,
+
+Please note the following change, effective from 1 August:
+
+- Production deployments will take place on **Thursdays between 14:00 and 16:00 CET** (previously Fridays).
+- Hotfixes remain permitted at any time but **require approval from the on-call lead**.
+- The change freeze for the end-of-quarter close (**25-30 September**) is unaffected.
+
+The rationale for this change is that it is considered that Friday deployments have, in a number of instances, resulted in issues being identified over the weekend when reduced staffing is in place.
+
+Any questions should be directed to the undersigned.
+
+Regards,
+Platform Team

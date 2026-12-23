@@ -1,0 +1,80 @@
+# Optimistic vs. Pessimistic Locking
+
+Both are strategies for handling **concurrent access**: what happens when two users or processes try to modify the same data at the same time.
+
+## The Core Idea
+
+**Pessimistic locking** assumes conflicts *will* happen, so it locks the data up front. Nobody else can touch it until you're done.
+
+**Optimistic locking** assumes conflicts are *rare*, so it doesn't lock anything. Instead, it checks at save time whether someone else changed the data, and fails if so.
+
+## An Analogy
+
+Think of editing a shared document:
+
+- **Pessimistic:** You "check out" the document. No one else can edit until you check it back in.
+- **Optimistic:** Everyone edits their own copy. When you try to save, the system says "Someone else saved changes since you started. Please reload and try again."
+
+## Pessimistic Locking
+
+```sql
+BEGIN;
+SELECT * FROM accounts WHERE id = 1 FOR UPDATE;  -- row is now locked
+UPDATE accounts SET balance = balance - 100 WHERE id = 1;
+COMMIT;  -- lock released
+```
+
+Other transactions trying to read-for-update or write that row **wait** until you commit or roll back.
+
+**Pros**
+- Prevents conflicts entirely
+- Simple to reason about
+
+**Cons**
+- Others get blocked, which hurts throughput
+- Risk of **deadlocks** (A waits for B while B waits for A)
+- Locks held too long (e.g., while a user is thinking) can stall the system
+
+## Optimistic Locking
+
+Add a `version` column (or timestamp) to the table:
+
+```sql
+-- 1. Read the row (version = 5)
+SELECT id, balance, version FROM accounts WHERE id = 1;
+
+-- 2. Update only if the version is unchanged
+UPDATE accounts
+SET balance = 900, version = version + 1
+WHERE id = 1 AND version = 5;
+```
+
+If someone else updated the row first, the version is now 6, so your `WHERE` matches **0 rows**. Your code sees "0 rows updated" and knows there was a conflict. Then it can retry or show an error.
+
+**Pros**
+- No locks held, so high concurrency and better scalability
+- No deadlocks
+- Works well across long-lived interactions (web forms, APIs)
+
+**Cons**
+- You must handle failures (retry logic or user messaging)
+- Under heavy contention, lots of retries waste work
+
+## When to Use Which
+
+| Situation | Choose |
+|---|---|
+| Conflicts are rare (most web apps) | Optimistic |
+| Conflicts are frequent (e.g., ticket sales for a hot event) | Pessimistic |
+| Long user think-time between read and write | Optimistic |
+| Failure is very costly and retries are hard | Pessimistic |
+| Need high read/write scalability | Optimistic |
+
+## Rule of Thumb
+
+Start with **optimistic locking** as the default. Reach for **pessimistic locking** when contention is high or a failed write is too expensive to retry.
+
+## Quick Summary
+
+- **Pessimistic:** "Lock first, then work." Safe but can block.
+- **Optimistic:** "Work first, then verify." Fast but may need retries.

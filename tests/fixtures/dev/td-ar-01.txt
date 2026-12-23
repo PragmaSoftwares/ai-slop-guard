@@ -1,0 +1,177 @@
+## Rate Limiting
+
+This API uses [`express-rate-limit`](https://www.npmjs.com/package/express-rate-limit) to guard against abuse, brute-force attempts, and accidental overload. A client that goes over the limit gets a `429 Too Many Requests` response.
+
+### Installation
+
+```bash
+npm install express-rate-limit
+```
+
+### Basic Setup
+
+To apply one limiter to every route:
+
+```js
+const express = require('express');
+const { rateLimit } = require('express-rate-limit');
+
+const app = express();
+
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  limit: 100,               // max requests per IP per window
+  standardHeaders: 'draft-7', // send RateLimit-* headers
+  legacyHeaders: false,       // disable X-RateLimit-* headers
+  message: { error: 'Too many requests, please try again later.' },
+});
+
+app.use(limiter);
+```
+
+### Configuration Options
+
+| Option | Description | Default |
+|---|---|---|
+| `windowMs` | Length of the time window in milliseconds | `60000` |
+| `limit` | Max requests allowed per client within the window | `5` |
+| `standardHeaders` | Send standard `RateLimit-*` headers | `false` |
+| `legacyHeaders` | Send legacy `X-RateLimit-*` headers | `true` |
+| `message` | Response body when the limit is exceeded | `"Too many requests, please try again later."` |
+| `statusCode` | HTTP status returned when limited | `429` |
+| `keyGenerator` | Function that returns the key used to identify a client | Client IP |
+| `skip` | Function returning `true` to bypass limiting for a request | none |
+| `store` | Where hit counts are stored | In-memory |
+
+> Defaults can change between versions, so check the [documentation](https://express-rate-limit.mintlify.app/) for the one you have installed.
+
+### Per-Route Limits
+
+Sensitive endpoints, authentication especially, deserve tighter limits:
+
+```js
+const loginLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000, // 1 hour
+  limit: 5,
+  message: { error: 'Too many login attempts, please try again in an hour.' },
+});
+
+app.post('/api/auth/login', loginLimiter, loginHandler);
+```
+
+A limiter can also cover a whole group of routes:
+
+```js
+app.use('/api/', apiLimiter);
+```
+
+### Behind a Proxy
+
+When the app sits behind a reverse proxy or load balancer (Nginx, AWS ELB, Heroku, Cloudflare), Express sees the proxy's IP, not the client's. Set `trust proxy` so limits are counted per client:
+
+```js
+app.set('trust proxy', 1); // number of proxies between the client and the app
+```
+
+Get the hop count right. If you trust too many proxies, clients can spoof `X-Forwarded-For` and slip past the limits.
+
+### Rate Limiting by API Key or User
+
+Clients are identified by IP unless you say otherwise. To limit per API key or authenticated user instead:
+
+```js
+const userLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 60,
+  keyGenerator: (req) => req.get('x-api-key') || req.user?.id || ipKeyGenerator(req.ip),
+});
+```
+
+Import `ipKeyGenerator` from `express-rate-limit` so IPv6 addresses are handled correctly:
+
+```js
+const { rateLimit, ipKeyGenerator } = require('express-rate-limit');
+```
+
+### Skipping Requests
+
+Health checks and trusted clients can be exempted:
+
+```js
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 100,
+  skip: (req) => req.path === '/health' || req.ip === '127.0.0.1',
+});
+```
+
+### Using a Shared Store (Production)
+
+The default in-memory store lives inside a single process. It resets on restart and isn't shared across instances, so counts will be off when you run several servers or cluster workers. In production, use a shared store such as Redis:
+
+```bash
+npm install rate-limit-redis redis
+```
+
+```js
+const { RedisStore } = require('rate-limit-redis');
+const { createClient } = require('redis');
+
+const client = createClient({ url: process.env.REDIS_URL });
+client.connect();
+
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 100,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  store: new RedisStore({
+    sendCommand: (...args) => client.sendCommand(args),
+  }),
+});
+```
+
+### Configuring via Environment Variables
+
+```js
+const limiter = rateLimit({
+  windowMs: Number(process.env.RATE_LIMIT_WINDOW_MS) || 15 * 60 * 1000,
+  limit: Number(process.env.RATE_LIMIT_MAX) || 100,
+});
+```
+
+```env
+RATE_LIMIT_WINDOW_MS=900000
+RATE_LIMIT_MAX=100
+```
+
+### Response Example
+
+A client that exceeds the limit sees this:
+
+```http
+HTTP/1.1 429 Too Many Requests
+RateLimit: limit=100, remaining=0, reset=540
+RateLimit-Policy: 100;w=900
+Content-Type: application/json
+
+{"error":"Too many requests, please try again later."}
+```
+
+### Testing
+
+A quick loop will confirm the limiter works:
+
+```bash
+for i in {1..101}; do curl -s -o /dev/null -w "%{http_code}\n" http://localhost:3000/api/; done
+```
+
+The last request should return `429`.
+
+### Best Practices
+
+- Register the limiter **before** your routes so it runs first.
+- Give authentication, password reset, and other sensitive endpoints stricter limits.
+- Run more than one instance? Use a shared store.
+- Set `trust proxy` correctly when deployed behind a proxy.
+- Document your limits for API consumers, and expose the `RateLimit-*` headers so clients can back off gracefully.

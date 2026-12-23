@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build assets and notes
+        run: python3 scripts/build_release.py --out "$RUNNER_TEMP/dist" --notes "$GITHUB_REF_NAME"
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/dist"
+          gh release create "$GITHUB_REF_NAME" \
+            --repo "$GITHUB_REPOSITORY" \
+            --verify-tag \
+            --title "AISlopGuard ${GITHUB_REF_NAME#v}" \
+            --notes-file RELEASE_NOTES.md \
+            ai-slop-guard-skill.zip \
+            ai-slop-guard-skill-flat.zip \
+            ai-slop-guard-detect-bundle.md \
+            ai-slop-guard-rewrite-bundle.md \
+            SHA256SUMS.txt

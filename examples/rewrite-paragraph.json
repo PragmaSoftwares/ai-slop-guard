@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "mode": "rewrite",
+  "input": {
+    "content_type": "customer release email",
+    "scope": "The whole paragraph",
+    "word_count": 90,
+    "word_count_estimated": true,
+    "segments_assessed": [
+      "Release paragraph"
+    ],
+    "language": "en"
+  },
+  "rewritten_text": "Ledgerly 4.2 is out. The new bank-sync engine supports more than 40 banks and may cut reconciliation time by up to 30% for most teams. CSV exports now include tax codes for accountants.\n\nThe update reaches all plans on 3 June. We're removing the legacy importer on 1 September, so please migrate any saved import templates before then.",
+  "scores": {
+    "before": {
+      "signal_level": "high",
+      "areas": {
+        "language": {
+          "score": 50,
+          "reason": "B1 'Not X, it's Y' framing (2), E1 AI-favourite words (1), E2 Repeated linking words (1), E3 Hedge on hedge (1)",
+          "examples": [
+            "It's not just an update. It's a whole new way to manage your books.",
+            "could potentially reduce"
+          ]
+        },
+        "structure": {
+          "score": 100,
+          "reason": "None counted",
+          "examples": []
+        },
+        "context": {
+          "score": 80,
+          "reason": "C1 Overstated importance (2)",
+          "examples": [
+            "marking a pivotal milestone in our journey"
+          ]
+        },
+        "voice": {
+          "score": 100,
+          "reason": "None counted",
+          "examples": []
+        }
+      }
+    },
+    "after": {
+      "signal_level": "low",
+      "areas": {
+        "language": {
+          "score": 100,
+          "reason": "None counted",
+          "examples": []
+        },
+        "structure": {
+          "score": 100,
+          "reason": "None counted",
+          "examples": []
+        },
+        "context": {
+          "score": 100,
+          "reason": "None counted",
+          "examples": []
+        },
+        "voice": {
+          "score": 100,
+          "reason": "None counted",
+          "examples": []
+        }
+      }
+    }
+  },
+  "after_is_self_assessed": true,
+  "after_method": "fresh_check",
+  "revision_passes": 0,
+  "changes": [
+    "Removed the launch framing and led with the release.",
+    "Collapsed \"could potentially\" into \"may\", keeping the \"up to\" and \"for most teams\" limits.",
+    "Replaced \"empowering accountants to work seamlessly\" with the plain fact.",
+    "Moved the dates into their own paragraph."
+  ],
+  "left_out": [
+    "marking a pivotal milestone in our journey",
+    "a whole new way to manage your books",
+    "empowering accountants to work seamlessly"
+  ],
+  "left_as_is": [],
+  "needs_input": [],
+  "preservation_check": {
+    "facts": "preserved",
+    "numbers": "preserved",
+    "names": "preserved",
+    "qualifiers": "preserved",
+    "intent": "preserved",
+    "flags": []
+  },
+  "verdict_text": "Rewritten with every fact, number and qualifier kept. The after scores are AISlopGuard's own reading, not a detector result.",
+  "suggested_next_step": null,
+  "disclaimer": "Scores describe observed writing characteristics, not probabilities of AI authorship."
+}

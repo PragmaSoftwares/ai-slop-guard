@@ -1,0 +1,11 @@
+We shipped our first on-prem install last week and I learned more in 5 days than in the previous 5 months.
+
+Some notes, mostly for future me:
+
+→ 'Air-gapped' means different things to different security teams. Ask for their definition in writing.
+→ Our Helm chart assumed outbound DNS. It did not have outbound DNS.
+→ The customer's IT lead fixed a cert chain issue in 20 minutes that had cost us a day. Hire people like him.
+
+Half of this was us getting things wrong. But the install is up, the customer is happy-ish, and we have a 3-page runbook that didn't exist on Monday.
+
+#devops #kubernetes

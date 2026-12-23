@@ -1,0 +1,9 @@
+Hi Corinna,
+
+Your note about the stock counts drifting after every Shopify sync caught my eye, because I spent most of last spring untangling exactly that for a homeware shop. In their case it was two things: the ERP sent absolute quantities while a Shopify Flow was also decrementing on order, so every sale was counted twice; and their sync ran every 15 minutes with no lock, so two runs sometimes overlapped.
+
+Before quoting I'd want to see one day of sync logs and the list of apps that touch inventory. If it's the same pattern, the fix is usually small (pick one source of truth, add a lock), and the bigger job is cleaning up the counts that already drifted.
+
+I'm in CET and usually reply within a few hours. Happy to do a 20-minute call first if that's easier.
+
+Elif

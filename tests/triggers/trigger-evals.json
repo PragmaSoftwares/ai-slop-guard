@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Does this cover letter read like ChatGPT wrote it? Here it is: 'I am writing to express my enthusiastic interest in the Marketing Coordinator role. With a proven track record of leveraging cross-functional synergies, I am confident that my passion for storytelling will be a transformative asset to your dynamic team.'",
+    "should_trigger": true
+  },
+  {
+    "query": "can you check this email for AI-generated writing? 'Hi Sam, I hope this email finds you well. I wanted to reach out to delve into the key insights from our Q3 review. It's important to note that navigating this landscape requires a holistic approach.'",
+    "should_trigger": true
+  },
+  {
+    "query": "which parts of this blog post sound AI-written and why? 'In today's fast-paced digital landscape, businesses must adapt. Whether you're a startup or an enterprise, the journey to growth is not just about tools, it's about mindset. Let's dive in.'",
+    "should_trigger": true
+  },
+  {
+    "query": "compare these two writing samples for AI style. Sample A: 'Quarterly numbers came in under plan, mostly because two deals slipped. I'd rather flag it now.' Sample B: 'Overall, our Q3 performance demonstrates a robust trajectory, underscoring the pivotal role of strategic alignment.' Which one has more AI tells?",
+    "should_trigger": true
+  },
+  {
+    "query": "use AISlopGuard on this paragraph: 'Ultimately, effective leadership is a multifaceted journey. By fostering a culture of collaboration and embracing innovation, leaders can unlock unprecedented potential.'",
+    "should_trigger": true
+  },
+  {
+    "query": "does my teammate's project proposal look AI-generated? the first section is: 'This proposal outlines a comprehensive framework designed to streamline workflows, enhance productivity, and drive meaningful outcomes across the organization.' be honest about how sure you are",
+    "should_trigger": true
+  },
+  {
+    "query": "my professor thinks my essay was written by AI but I wrote it myself. can you look at it and tell me which phrases might look AI-ish to a reader? 'Throughout history, technology has played a pivotal role in shaping society. It is crucial to understand that innovation brings both opportunities and challenges.'",
+    "should_trigger": true
+  },
+  {
+    "query": "score this LinkedIn post for AI slop: 'Excited to announce that I've embarked on a new chapter! Grateful for the journey, and thrilled to leverage my skills. Here's what I learned: 1) Embrace change 2) Stay curious 3) Never stop growing.'",
+    "should_trigger": true
+  },
+  {
+    "query": "Run an AI slop check on this customer reply and tell me what looks machine-written: 'Thank you for reaching out! I understand how frustrating this must be. Rest assured, our team is committed to resolving this promptly. Please don't hesitate to reach out if you need anything else.'",
+    "should_trigger": true
+  },
+  {
+    "query": "rewrite this so it sounds less AI-generated but keep every fact the same: 'Our new app seamlessly empowers teams to streamline communication. With robust features and an intuitive interface, it unlocks a new era of productivity. The app launches March 3 and costs $12 per user per month.'",
+    "should_trigger": true
+  },
+  {
+    "query": "proofread this paragraph and fix any grammar mistakes: 'Their going to announce the results on friday, and me and my team has been preparing the slides since last week.'",
+    "should_trigger": false
+  },
+  {
+    "query": "write a reply to this email: 'Hi, can we move Thursday's sync to Friday at 2pm? Also, did you get a chance to review the budget sheet? Thanks, Priya'. Say yes to Friday and that I'll review the sheet tomorrow.",
+    "should_trigger": false
+  },
+  {
+    "query": "summarise this article in three bullet points: 'City council voted 7-2 on Tuesday to extend the bike lane network by 14 miles over the next three years, funded by a transport levy approved last spring. Opponents cited parking losses; supporters cited a drop in cyclist injuries.'",
+    "should_trigger": false
+  },
+  {
+    "query": "make this more formal: 'hey team, just a heads up the server will be down tonight for a bit, pls save your work before 9. thx'",
+    "should_trigger": false
+  },
+  {
+    "query": "translate this into Spanish: 'The meeting has been moved to Monday morning. Please bring the signed contracts.'",
+    "should_trigger": false
+  },
+  {
+    "query": "review this function for bugs and suggest improvements:\n\ndef average(nums):\n    total = 0\n    for n in nums:\n        total += n\n    return total / len(nums)",
+    "should_trigger": false
+  },
+  {
+    "query": "write a LinkedIn post announcing that I just finished my AWS Solutions Architect certification after three months of evening study",
+    "should_trigger": false
+  },
+  {
+    "query": "improve the flow of my essay intro, it feels choppy: 'Cities are growing. More people move in every year. Housing gets expensive. Transport gets crowded. We need new solutions.'",
+    "should_trigger": false
+  },
+  {
+    "query": "shorten this paragraph to two sentences and keep a friendly tone: 'We wanted to let you know that, after careful consideration of all the feedback we received from users over the past few months, we have decided to make some changes to the way notifications work in the app.'",
+    "should_trigger": false
+  },
+  {
+    "query": "write a cover letter for a junior data analyst role. I have a statistics degree and one internship doing SQL reporting at a retail company.",
+    "should_trigger": false
+  }
+]

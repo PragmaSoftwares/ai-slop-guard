@@ -1,0 +1,23 @@
+**Introducing Calendar Sync: Your Deadlines, Right Where You Plan**
+
+We're excited to announce Calendar Sync, now available for all Tallyboard users.
+
+Until now, keeping your project schedule and your calendar aligned meant switching between tabs and copying dates by hand. No more. With Calendar Sync, your Tallyboard tasks, milestones, and deadlines appear automatically in the calendar you already use every day.
+
+**What's new**
+
+- **Two-way sync:** Update a due date in Tallyboard or in your calendar, and the change shows up in both places within moments.
+- **Works with your favorites:** Connect Google Calendar, Outlook, or Apple Calendar in just a few clicks.
+- **Smart filtering:** Choose which projects, teams, or task types sync, so your calendar stays clean and relevant.
+- **Color-coded events:** Tasks inherit their project colors, making it easy to scan your week at a glance.
+- **Meeting-aware scheduling:** See conflicts before you commit to a deadline.
+
+**How to get started**
+
+Open Settings, select Integrations, and choose Calendar Sync. Pick your calendar, set your preferences, and you're done. Setup takes less than two minutes.
+
+We built this feature based on your feedback, and we'd love to hear how it works for you. Share your thoughts through the in-app feedback button anytime.
+
+Happy planning!
+
+*The Tallyboard Team*

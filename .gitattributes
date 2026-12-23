@@ -1,0 +1,10 @@
+# Normalise line endings
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.zip binary
+
+# Keep evaluation and repository tooling out of `git archive` downloads
+/tests export-ignore
+/.github export-ignore
+/.gitattributes export-ignore

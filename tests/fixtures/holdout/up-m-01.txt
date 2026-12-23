@@ -1,0 +1,12 @@
+Hello,
+
+I reviewed your job posting regarding the booking form on your yoga studio website. I have been working with WordPress since 2017, primarily building and maintaining sites for small businesses.
+
+The issue you describe, where the form submits but no email arrives, is frequently caused by the hosting provider blocking PHP mail. I would begin by reviewing your SMTP configuration and checking the spam and mail logs. If the cause turns out to be a plugin conflict, I will test the fix on a staging copy first so your live site is not disrupted.
+
+I am available to start tomorrow and estimate that the work will take 3–4 hours. My fixed rate for this project is $60 USD.
+
+Thank you for your consideration. I look forward to hearing from you.
+
+Best regards,
+Farid

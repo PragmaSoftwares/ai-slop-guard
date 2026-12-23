@@ -1,0 +1,281 @@
+{
+  "title": "AISlopGuard compare report 1.0",
+  "description": "Compare output. Strict-mode compatible with Claude and OpenAI structured outputs.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "1.0"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "compare"
+      ]
+    },
+    "input": {
+      "$ref": "#/$defs/input"
+    },
+    "attribution_basis": {
+      "type": "string",
+      "description": "How samples were attributed, from the user's labels"
+    },
+    "samples": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sample"
+      }
+    },
+    "differences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Style differences after allowing for genre, audience, topic, language, editing and time"
+    },
+    "explained_by_controls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Differences that the controls explain"
+    },
+    "verdict_text": {
+      "type": "string",
+      "description": "Verdict sentence in the language of the request"
+    },
+    "suggested_next_step": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "A fair, non-accusatory next step, or null"
+    },
+    "disclaimer": {
+      "type": "string",
+      "description": "Scores describe observed writing characteristics, not probabilities of AI authorship."
+    }
+  },
+  "required": [
+    "schema_version",
+    "mode",
+    "input",
+    "attribution_basis",
+    "samples",
+    "differences",
+    "explained_by_controls",
+    "verdict_text",
+    "suggested_next_step",
+    "disclaimer"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "content_type": {
+          "type": "string",
+          "description": "Genre as assessed, for example email, chat, proposal, article, technical, social, professional"
+        },
+        "scope": {
+          "type": "string",
+          "description": "What was assessed and what was excluded (quoted history, signatures, code, templates)"
+        },
+        "word_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Authored words assessed; null if not known"
+        },
+        "word_count_estimated": {
+          "type": "boolean",
+          "description": "true unless a tool counted the words"
+        },
+        "segments_assessed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Segments assessed separately, newest message first"
+        },
+        "language": {
+          "type": "string",
+          "description": "BCP 47 code of the text, for example en, en-GB, es, he"
+        }
+      },
+      "required": [
+        "content_type",
+        "scope",
+        "word_count",
+        "word_count_estimated",
+        "segments_assessed",
+        "language"
+      ],
+      "additionalProperties": false
+    },
+    "area": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "0 to 100 in steps of 5, higher = more natural; derived from counted findings; null when evidence is insufficient"
+        },
+        "reason": {
+          "type": "string",
+          "description": "One line: which findings lowered the score, or why it is null"
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Up to 3 short exact quotes"
+        }
+      },
+      "required": [
+        "score",
+        "reason",
+        "examples"
+      ],
+      "additionalProperties": false
+    },
+    "areas": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "$ref": "#/$defs/area"
+        },
+        "structure": {
+          "$ref": "#/$defs/area"
+        },
+        "context": {
+          "$ref": "#/$defs/area"
+        },
+        "voice": {
+          "$ref": "#/$defs/area"
+        }
+      },
+      "required": [
+        "language",
+        "structure",
+        "context",
+        "voice"
+      ],
+      "additionalProperties": false
+    },
+    "evidence_item": {
+      "type": "object",
+      "properties": {
+        "quote": {
+          "type": "string",
+          "description": "Short exact excerpt"
+        },
+        "signal": {
+          "type": "string",
+          "description": "Family ID, for example A1"
+        },
+        "name": {
+          "type": "string",
+          "description": "Plain-English signal name, for example Chatbot leftover"
+        },
+        "strength": {
+          "type": "string",
+          "enum": [
+            "strong",
+            "moderate",
+            "weak"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "description": "Why it counts here; in explain mode also the human alternative"
+        }
+      },
+      "required": [
+        "quote",
+        "signal",
+        "name",
+        "strength",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "sample": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Sample label as given by the user"
+        },
+        "content_type": {
+          "type": "string"
+        },
+        "word_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "word_count_estimated": {
+          "type": "boolean"
+        },
+        "language": {
+          "type": "string"
+        },
+        "signal_level": {
+          "type": "string",
+          "enum": [
+            "low",
+            "moderate",
+            "high",
+            "insufficient_evidence"
+          ],
+          "description": "The band; there is no overall number"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "low",
+            "moderate",
+            "high"
+          ],
+          "description": "Confidence in the pattern reading, not in authorship"
+        },
+        "areas": {
+          "$ref": "#/$defs/areas"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_item"
+          }
+        },
+        "counter_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "label",
+        "content_type",
+        "word_count",
+        "word_count_estimated",
+        "language",
+        "signal_level",
+        "confidence",
+        "areas",
+        "evidence",
+        "counter_evidence"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

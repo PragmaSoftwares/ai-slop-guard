@@ -1,0 +1,19 @@
+**Subject: CSV export for invoices is live**
+
+Hi there,
+
+Short one: you can now export invoices to CSV. A lot of you asked (47 support tickets since March, apparently), so here it is.
+
+**How it works**
+
+1. Open the Invoices page.
+2. Filter by date, status, or customer to narrow your list.
+3. Click **Export** and choose **CSV**.
+
+Each row has the invoice number, date, customer, amount, tax and status. It opens fine in Excel and Google Sheets; I haven't tested every accounting tool, so tell us if yours chokes on it.
+
+Next up is PDF batch export, probably in May.
+
+Happy exporting,
+
+Ines, product team

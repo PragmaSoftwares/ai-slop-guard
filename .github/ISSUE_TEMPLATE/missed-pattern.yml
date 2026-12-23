@@ -1,0 +1,33 @@
+name: Missed pattern
+description: An AI-like writing pattern the skill doesn't catch.
+labels: ["pattern"]
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic or openly licensed text only. Most new tells fit an existing signal family; see CONTRIBUTING.md.
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: Text that shows the pattern.
+    validations:
+      required: true
+  - type: textarea
+    id: counterexamples
+    attributes:
+      label: Two examples of legitimate human use
+      description: Where the same pattern should not count. These become the keep rule.
+    validations:
+      required: true
+  - type: input
+    id: genre
+    attributes:
+      label: Genres where it applies
+      placeholder: "Marketing posts, cover letters"
+    validations:
+      required: true
+  - type: textarea
+    id: family
+    attributes:
+      label: Closest existing signal family
+      description: Name it if you know it, and say why it misses this case.

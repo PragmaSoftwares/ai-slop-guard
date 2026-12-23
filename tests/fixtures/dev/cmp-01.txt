@@ -1,0 +1,19 @@
+Sample A (email from Sam to the team, sent in March):
+
+hey all - quick heads up, the client call moved to thurs 3pm. same link. bring the mockups if you've got them, if not no stress, we'll walk through the figma.
+cheers, Sam
+
+Sample B (email from Sam to the team, received today):
+
+Subject: Friday Client Demo Moved to Monday at 10am
+
+Hi team,
+
+Quick update: the client demo originally scheduled for Friday has been moved to Monday at 10am, as the client is travelling on Friday.
+
+This gives us a bit of extra time to polish things up. Please keep your current tasks on track and let me know if the new timing causes any conflicts on your end.
+
+I'll send an updated calendar invite shortly.
+
+Thanks,
+Sam

@@ -1,0 +1,14 @@
+Runbook: rotating the payments webhook secret
+
+When: every 90 days, or immediately if the secret may have leaked.
+Who: on-call backend engineer. Needs admin on the payments dashboard.
+
+1. In the payments dashboard, open Developers > Webhooks > orders-prod. Click "Roll secret". Choose "expire old secret in 24 hours". Do not choose "now".
+2. Copy the new secret. Do not paste it in Slack or a ticket.
+3. Add it to the vault as `payments/webhook_secret_next`. Leave `payments/webhook_secret` unchanged.
+4. Deploy the API. The handler accepts either secret while both exist.
+5. Check the dashboard's delivery log. New events should show 200 responses. If you see 400s, stop and roll back by deleting `webhook_secret_next`.
+6. After 24 hours, move `webhook_secret_next` to `webhook_secret` and delete the old value. Deploy again.
+7. Log the rotation date in the ops calendar.
+
+If step 5 fails twice, page the payments owner.
